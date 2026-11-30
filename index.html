@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía 4: Funciones en programación con Python, paso a paso.">
+  <title>Funciones con Python</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra fina de progreso de lectura de la sección actual -->
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <!-- ================= MENÚ LATERAL ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Menú de temas">
+    <div class="brand">
+      <h2 class="brand-title">Funciones con Python</h2>
+      <p class="brand-sub">Guía 4 · Python, paso a paso</p>
+    </div>
+    <nav class="nav" aria-label="Temas de la guía">
+      <!-- El menú se genera desde script.js a partir de las secciones -->
+      <ul id="navList" class="nav-list"></ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-progress-text"><span>Tu avance</span><span id="sideProgressText">0%</span></div>
+      <div class="meter" role="progressbar" aria-label="Avance total" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sideMeter">
+        <div class="meter-fill" id="sideMeterFill"></div>
+      </div>
+      <p class="sidebar-detail" id="sideDetail"></p>
+      <button type="button" class="link-btn" id="resetBtn">Reiniciar mi progreso</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menú de temas" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="topbar-title" id="topbarTitle">Funciones con Python</div>
+      <div class="topbar-progress">
+        <span id="topProgressText">0%</span>
+        <div class="meter"><div class="meter-fill" id="topMeterFill"></div></div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <noscript>
+        <div class="callout warn"><strong>Se necesita JavaScript.</strong> Activa JavaScript en tu navegador para ver la guía.</div>
+      </noscript>
+
+      <section class="panel" id="modulo-1" data-nav="¿Qué es una función?" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 1</span>
+          <h1>¿Qué es una función?</h1>
+          <p class="lead">Un bloque de código con nombre que puedes usar cuando quieras.</p>
+        </header>
+<div class="card"><h2>Definición sencilla</h2><p>Una <strong>función</strong> es un bloque de instrucciones con un nombre, que realiza una tarea específica. Cada vez que necesitas esa tarea, en lugar de escribir otra vez todas las instrucciones, solo <strong>llamas</strong> a la función por su nombre.</p></div><div class="card"><h2>Analogía: una máquina</h2><p>Una función es como una <strong>licuadora</strong>: le pones ingredientes (entrada), hace su proceso y te entrega un licuado (resultado). No necesitas saber cómo gira la cuchilla cada vez; solo la usas.</p><div class="flow"><div class="flow-step"><strong>Entrada</strong>Datos que le damos (ingredientes)</div><span class="flow-arrow">→</span><div class="flow-step"><strong>Procesamiento</strong>Lo que hace la función por dentro</div><span class="flow-arrow">→</span><div class="flow-step"><strong>Resultado</strong>Lo que entrega, si corresponde (licuado)</div></div><p><strong>Ejemplo cotidiano:</strong> preparar café. Defines la receta una vez («agua caliente + café + azúcar») y cada mañana solo dices «prepara café». En programación, la receta es la <em>definición</em> y decir «prepara café» es la <em>llamada</em>.</p></div><div class="card"><h2>¿Para qué sirven las funciones?</h2><div class="table-wrap"><table><thead><tr><th>Ventaja</th><th>Qué significa</th></tr></thead><tbody><tr><td><strong>Reutilizar código</strong></td><td>Escribes la tarea una vez y la usas muchas veces</td></tr><tr><td><strong>Organizar el programa</strong></td><td>Cada función tiene una tarea clara, como capítulos de un libro</td></tr><tr><td><strong>Dividir en partes pequeñas</strong></td><td>Un problema grande se resuelve en problemas pequeños, más fáciles de entender y de corregir</td></tr><tr><td><strong>Evitar errores</strong></td><td>Si algo cambia, lo corriges en un solo lugar</td></tr></tbody></table></div></div><div class="card"><h2>Tu primera función</h2><pre data-code="py">def saludar():
+    print("Hola, bienvenido")</pre><p>Si ejecutas solo esto, <strong>no pasa nada</strong>: definir una función solo la guarda, no la ejecuta. Para ejecutarla hay que <strong>llamarla</strong>:</p><pre data-code="py">def saludar():
+    print("Hola, bienvenido")
+
+saludar()
+saludar()</pre><pre data-code="out">Hola, bienvenido
+Hola, bienvenido</pre><ol class="steps"><li><code>def saludar():</code> define la función (la «receta»).</li><li><code>saludar()</code> la llama: Python salta a la función y ejecuta su contenido.</li><li>Al llamarla dos veces, el mensaje aparece dos veces: así se <strong>reutiliza</strong> el código.</li></ol><div class="table-wrap"><table><thead><tr><th></th><th>Definir una función</th><th>Llamar una función</th></tr></thead><tbody><tr><td>Qué es</td><td>Crear la función con <code>def</code></td><td>Pedirle que se ejecute</td></tr><tr><td>Cómo se ve</td><td><code>def saludar():</code></td><td><code>saludar()</code></td></tr><tr><td>Qué ocurre</td><td>Python solo la guarda</td><td>Python ejecuta sus instrucciones</td></tr></tbody></table></div></div><h2>Explora paso a paso</h2><p>Pulsa <em>Siguiente paso</em> para ver cómo se define, se llama y se recibe un resultado.</p><div class="trace"></div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 1, 2 y 4.</div>
+      </section>
+
+      <section class="panel" id="modulo-2" data-nav="¿Cómo crear una función?" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 2</span>
+          <h1>¿Cómo crear una función?</h1>
+          <p class="lead">La estructura de una función en Python.</p>
+        </header>
+<div class="card"><h2>Sintaxis</h2><pre data-code="py">def nombre_funcion():
+    instrucciones</pre><div class="parts"><div class="part"><span class="part-token">def</span><p>Palabra reservada que significa «voy a definir una función».</p></div><div class="part"><span class="part-token">nombre_funcion</span><p>El identificador: el nombre con el que la llamarás.</p></div><div class="part"><span class="part-token">( )</span><p>Los paréntesis: aquí van los parámetros (módulo 3). Si no hay, quedan vacíos, pero siempre se escriben.</p></div><div class="part"><span class="part-token">:</span><p>Los dos puntos indican que empieza el bloque de la función.</p></div><div class="part"><span class="part-token">Indentación</span><p>Las líneas con sangría (4 espacios) son las que pertenecen a la función.</p></div></div></div><div class="card"><h2>Ejemplo</h2><pre data-code="py">def mostrar_mensaje():
+    print("Estoy aprendiendo funciones")
+
+mostrar_mensaje()</pre><pre data-code="out">Estoy aprendiendo funciones</pre><ol class="steps"><li>Línea 1: Python registra que existe una función llamada <code>mostrar_mensaje</code>.</li><li>Línea 2 (con sangría): es el contenido de la función; todavía no se ejecuta.</li><li>Línea 4: <code>mostrar_mensaje()</code> está sin sangría, así que es el programa principal: llama a la función.</li><li>Python entra a la función, ejecuta el <code>print</code> y muestra el mensaje.</li></ol></div><div class="card"><h2>Reglas para nombrar funciones</h2><div class="table-wrap"><table><thead><tr><th>Regla</th><th>Bien</th><th>Mal</th></tr></thead><tbody><tr><td>Nombre descriptivo (qué hace)</td><td><code>calcular_total</code></td><td><code>f1</code></td></tr><tr><td>No empezar con número</td><td><code>tabla_5</code></td><td><code>5_tabla</code></td></tr><tr><td>Sin espacios</td><td><code>mostrar_menu</code></td><td><code>mostrar menu</code></td></tr><tr><td>Estilo snake_case</td><td><code>calcular_promedio</code></td><td><code>CalcularPromedio</code></td></tr><tr><td>Sin palabras reservadas</td><td><code>imprimir</code></td><td><code>print</code>, <code>class</code></td></tr></tbody></table></div><p>Un buen consejo: usa un <strong>verbo</strong> al inicio (<code>calcular_</code>, <code>mostrar_</code>, <code>verificar_</code>), porque una función hace una acción.</p></div><div class="callout"><strong>Comparación con PSeInt:</strong> en PSeInt, las funciones se llaman <code>SubProceso</code> y <code>Funcion</code>; en Python todas se crean con <code>def</code>.</div><div class="callout warn"><strong>Errores comunes:</strong> olvidar los dos puntos, olvidar la sangría y definir la función pero nunca llamarla.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 1 y 2.</div>
+      </section>
+
+      <section class="panel" id="modulo-3" data-nav="Parámetros y argumentos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 3</span>
+          <h1>Parámetros y argumentos</h1>
+          <p class="lead">Cómo entregarle información a una función.</p>
+        </header>
+<div class="card"><h2>¿Cuál es la diferencia?</h2><pre data-code="py">def saludar(nombre):
+    print("Hola", nombre)
+
+saludar("Carlos")</pre><pre data-code="out">Hola Carlos</pre><div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Dónde está</th><th>Qué es</th></tr></thead><tbody><tr><td><strong>Parámetro</strong></td><td>En la <em>definición</em>: <code>nombre</code></td><td>Una variable que espera recibir un dato</td></tr><tr><td><strong>Argumento</strong></td><td>En la <em>llamada</em>: <code>"Carlos"</code></td><td>El dato real que se envía</td></tr></tbody></table></div><p>Analogía: el parámetro es el <em>hueco</em> de la máquina donde se colocan los ingredientes; el argumento es el <em>ingrediente</em> que colocas.</p></div><div class="card"><h2>Varios parámetros</h2><pre data-code="py">def sumar(a, b):
+    print(a + b)
+
+sumar(5, 3)</pre><pre data-code="out">8</pre><ol class="steps"><li>La función espera dos datos: <code>a</code> y <code>b</code>.</li><li>Al llamar <code>sumar(5, 3)</code>, el primer argumento (5) va al primer parámetro y el segundo (3) al segundo, <strong>en orden</strong>.</li><li>Dentro de la función, <code>a + b</code> vale 5 + 3 = 8.</li></ol></div><h2>Pruébalo tú: la máquina de funciones</h2><p>Elige una función, cambia los argumentos y mira cómo pasan de la <strong>entrada</strong> al <strong>procesamiento</strong> y al <strong>resultado</strong>.</p><div class="machine"></div><div class="card"><h2>Tipos de funciones según sus parámetros</h2><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Ejemplo de definición</th><th>Ejemplo de llamada</th></tr></thead><tbody><tr><td>Sin parámetros</td><td><code>def saludar():</code></td><td><code>saludar()</code></td></tr><tr><td>Un parámetro</td><td><code>def saludar(nombre):</code></td><td><code>saludar("Ana")</code></td></tr><tr><td>Varios parámetros</td><td><code>def sumar(a, b):</code></td><td><code>sumar(5, 3)</code></td></tr><tr><td>Con valor predeterminado</td><td><code>def saludar(nombre="Usuario"):</code></td><td><code>saludar()</code> o <code>saludar("Ana")</code></td></tr></tbody></table></div></div><div class="card"><h2>Valores predeterminados</h2><pre data-code="py">def saludar(nombre="Usuario"):
+    print(f"Hola, {nombre}")
+
+saludar()
+saludar("Ana")</pre><pre data-code="out">Hola, Usuario
+Hola, Ana</pre><p>Si <strong>no</strong> envías argumento, el parámetro usa su valor predeterminado («Usuario»). Si envías uno, ese valor lo reemplaza. También puedes indicar el nombre al llamar: <code>saludar(nombre="Ana")</code>.</p><div class="callout warn"><strong>Regla:</strong> los parámetros con valor predeterminado van <strong>al final</strong>. <code>def f(a=1, b):</code> da <code>SyntaxError</code>.</div></div><div class="callout warn"><strong>Errores comunes:</strong> enviar menos o más argumentos de los que la función espera (<code>TypeError</code>) y confundir parámetro con argumento.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 2, 3 y 6.</div>
+      </section>
+
+      <section class="panel" id="modulo-4" data-nav="Return y diferencia con print()" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 4</span>
+          <h1>Return y diferencia con print()</h1>
+          <p class="lead">El concepto que más confunde a los principiantes.</p>
+        </header>
+<div class="card"><h2>¿Qué hace return?</h2><p><code>return</code> <strong>devuelve un resultado</strong> al lugar donde se llamó la función, para poder usarlo después. Además, <strong>termina la función</strong> en ese punto: lo que esté después ya no se ejecuta.</p><p>Analogía: <code>print</code> es <em>decir el resultado en voz alta</em>; <code>return</code> es <em>entregarte el resultado por escrito</em> para que lo uses como quieras.</p></div><div class="card"><h2>Comparación en código</h2><pre data-code="py">def sumar_print(a, b):
+    print(a + b)
+
+def sumar_return(a, b):
+    return a + b
+
+sumar_print(5, 3)
+
+resultado = sumar_return(5, 3)
+
+print(resultado)</pre><pre data-code="out">8
+8</pre><ol class="steps"><li><code>sumar_print(5, 3)</code> muestra 8 en pantalla, pero el 8 no se puede guardar ni reutilizar.</li><li><code>sumar_return(5, 3)</code> no muestra nada por sí sola: entrega el 8, que se guarda en <code>resultado</code>.</li><li><code>print(resultado)</code> muestra ese valor guardado.</li></ol></div><div class="table-wrap"><table><caption>print vs return</caption><thead><tr><th></th><th>print()</th><th>return</th></tr></thead><tbody><tr><td>Qué hace</td><td>Muestra información en pantalla</td><td>Entrega un valor al lugar donde se llamó</td></tr><tr><td>¿Se puede reutilizar el valor?</td><td>No</td><td>Sí: se guarda o se usa en otra operación</td></tr><tr><td>¿Termina la función?</td><td>No</td><td>Sí</td></tr><tr><td>Si no existe</td><td>—</td><td>La función devuelve <code>None</code></td></tr></tbody></table></div><div class="card"><h2>Si no hay return, devuelve None</h2><pre data-code="py">def sumar_print(a, b):
+    print(a + b)
+
+x = sumar_print(5, 3)
+print(x)</pre><pre data-code="out">8
+None</pre><p>La función mostró 8 (por el <code>print</code> interno) pero no devolvió nada, así que <code>x</code> vale <code>None</code> («ningún valor»). Una función puede <strong>mostrar</strong>, <strong>devolver</strong> o <strong>ambas cosas</strong>.</p></div><div class="card"><h2>return termina la función</h2><pre data-code="py">def prueba():
+    return "listo"
+    print("esto nunca se muestra")
+
+print(prueba())</pre><pre data-code="out">listo</pre></div><div class="card"><h2>Usar el resultado en otra operación</h2><pre data-code="py">def multiplicar(a, b):
+    return a * b
+
+resultado = multiplicar(4, 5)
+total = resultado + 10
+
+print(total)</pre><pre data-code="out">30</pre><p><code>multiplicar(4, 5)</code> devuelve 20, que se guarda en <code>resultado</code>. Luego 20 + 10 = 30. Esto <strong>solo es posible gracias a return</strong>.</p></div><div class="callout warn"><strong>Error común:</strong> usar <code>print</code> cuando se necesita devolver. Si después haces <code>sumar_print(2, 3) + 1</code> obtienes <code>TypeError</code>, porque estás sumando <code>None</code> + 1.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 4, 5, 6 y 7.</div>
+      </section>
+
+      <section class="panel" id="modulo-5" data-nav="Alcance de las variables (locales y globales)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 5</span>
+          <h1>Alcance de las variables (locales y globales)</h1>
+          <p class="lead">Dónde «vive» una variable.</p>
+        </header>
+<div class="card"><h2>¿Qué es el alcance?</h2><p>El <strong>alcance</strong> (scope) indica en qué partes del programa se puede usar una variable.</p><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Dónde se crea</th><th>Dónde se puede usar</th></tr></thead><tbody><tr><td><strong>Local</strong></td><td>Dentro de una función</td><td>Normalmente solo dentro de esa función</td></tr><tr><td><strong>Global</strong></td><td>Fuera de las funciones</td><td>Se puede consultar desde dentro de las funciones</td></tr></tbody></table></div><p>Analogía: una variable local es como una nota en el pizarrón de un salón (solo ese salón la ve); una global es como un anuncio en el patio de la escuela.</p></div><div class="card"><h2>Variable global</h2><pre data-code="py">nombre = "Carlos"
+
+def mostrar_nombre():
+    print(nombre)
+
+mostrar_nombre()</pre><pre data-code="out">Carlos</pre><p><code>nombre</code> está fuera de la función, pero la función puede leerla.</p></div><div class="card"><h2>Variable local</h2><pre data-code="py">def calcular():
+    resultado = 10 + 5
+    print(resultado)
+
+calcular()</pre><pre data-code="out">15</pre><p><code>resultado</code> nace dentro de <code>calcular</code>. Si intentas usarla afuera:</p><pre data-code="py">def calcular():
+    resultado = 10 + 5
+
+calcular()
+print(resultado)</pre><pre data-code="out">NameError: name 'resultado' is not defined</pre><p>Al terminar la función, su variable local desaparece. <strong>Corrección:</strong> devolverla con <code>return</code> y guardarla afuera.</p></div><div class="card"><h2>La palabra global (solo introducción)</h2><pre data-code="py">contador = 0
+
+def incrementar():
+    global contador
+    contador = contador + 1
+
+incrementar()
+incrementar()
+print(contador)</pre><pre data-code="out">2</pre><p>Con <code>global contador</code> la función puede <strong>modificar</strong> la variable global. Sin esa línea, Python da <code>UnboundLocalError</code>.</p><div class="callout"><strong>Buena práctica:</strong> para principiantes es mejor <strong>no</strong> modificar variables globales dentro de funciones. Es más claro enviar datos con parámetros y recibir el resultado con <code>return</code>.</div></div><div class="callout warn"><strong>Errores comunes:</strong> usar una variable local fuera de su función (<code>NameError</code>) y modificar una global sin declararla con <code>global</code>.</div><div class="callout"><strong>Practica este módulo:</strong> las preguntas 11 y 12 de la evaluación final, que tratan sobre variables locales y globales.</div>
+      </section>
+
+      <section class="panel" id="modulo-6" data-nav="Funciones con condicionales y ciclos" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 6</span>
+          <h1>Funciones con condicionales y ciclos</h1>
+          <p class="lead">Usar lo que aprendiste en la Guía 2 dentro de una función.</p>
+        </header>
+<div class="card"><h2>Condicionales dentro de una función</h2><pre data-code="py">def verificar_edad(edad):
+    if edad &gt;= 18:
+        return "Mayor de edad"
+    else:
+        return "Menor de edad"
+
+print(verificar_edad(20))</pre><pre data-code="out">Mayor de edad</pre><ol class="steps"><li>Se llama con el argumento 20: <code>edad</code> vale 20.</li><li>La condición <code>20 &gt;= 18</code> es verdadera.</li><li>Se ejecuta el primer <code>return</code>, que entrega «Mayor de edad» y termina la función.</li><li><code>print</code> muestra el valor devuelto. Con 15 se devolvería «Menor de edad».</li></ol></div><div class="card"><h2>Ciclos dentro de una función</h2><pre data-code="py">def tabla_multiplicar(numero):
+    for i in range(1, 11):
+        print(numero, "x", i, "=", numero * i)
+
+tabla_multiplicar(5)</pre><pre data-code="out">5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+...
+5 x 10 = 50</pre><p>El ciclo <code>for</code> repite 10 veces con <code>i</code> de 1 a 10. Lo bueno: con <code>tabla_multiplicar(7)</code> obtienes la tabla del 7 sin escribir nada más.</p></div><div class="card"><h2>Ciclo con return: sumar hasta un número</h2><pre data-code="py">def suma_hasta(n):
+    total = 0
+    for i in range(1, n + 1):
+        total = total + i
+    return total
+
+print(suma_hasta(5))</pre><pre data-code="out">15</pre><p>El <code>return</code> está <strong>fuera</strong> del ciclo (menos sangría), así que se ejecuta cuando el ciclo ya terminó: 1 + 2 + 3 + 4 + 5 = 15.</p></div><div class="callout warn"><strong>Error común:</strong> poner el <code>return</code> dentro del ciclo con la misma sangría del cuerpo: devolvería el resultado en la primera vuelta y terminaría la función.</div><div class="callout"><strong>Practica este módulo:</strong> el ejercicio 13 y la evaluación final.</div>
+      </section>
+
+      <section class="panel" id="modulo-7" data-nav="Funciones integradas de Python (built-in)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 7</span>
+          <h1>Funciones integradas de Python (built-in)</h1>
+          <p class="lead">Funciones que Python ya trae listas para usar.</p>
+        </header>
+<div class="card"><h2>¿Qué son?</h2><p>Las <strong>funciones integradas</strong> (built-in) vienen incluidas en Python: no hay que crearlas con <code>def</code>. Ya conoces varias (<code>print</code>, <code>input</code>, <code>len</code>, <code>int</code>...). Ahora las veremos agrupadas por propósito.</p></div><div class="card"><h2>A. Mostrar información y consultar datos</h2><pre data-code="py">nombre = input("Ingresa tu nombre: ")
+
+print(nombre)
+print(type(nombre))</pre><pre data-code="out">Ingresa tu nombre: Ana
+Ana
+&lt;class 'str'&gt;</pre><p><code>input()</code> pide el dato, <code>print()</code> lo muestra y <code>type()</code> dice su tipo: útil para descubrir por qué una operación falla (por ejemplo, un número que en realidad es texto). <code>id()</code> devuelve un número interno que identifica al objeto; solo es una curiosidad y casi nunca se usa.</p></div><div class="card"><h2>B. Conversión de tipos</h2><div class="table-wrap"><table><thead><tr><th>Función</th><th>Para qué sirve</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>int()</code></td><td>A entero</td><td><code>int("20")</code> da 20</td></tr><tr><td><code>float()</code></td><td>A decimal</td><td><code>float("1.75")</code> da 1.75</td></tr><tr><td><code>str()</code></td><td>A cadena</td><td><code>str(50)</code> da "50"</td></tr><tr><td><code>bool()</code></td><td>A booleano</td><td><code>bool(0)</code> da False</td></tr></tbody></table></div><p>Úsalas cuando un dato llega con el tipo incorrecto, sobre todo después de <code>input()</code>.</p></div><div class="card"><h2>C. Operaciones matemáticas</h2><pre data-code="py">numeros = [10, 20, 30, 40]
+
+print(sum(numeros))
+print(max(numeros))
+print(min(numeros))
+print(round(15.678, 2))
+print(abs(-10))
+print(pow(2, 3))</pre><pre data-code="out">100
+40
+10
+15.68
+10
+8</pre><div class="table-wrap"><table><thead><tr><th>Función</th><th>Problema que resuelve</th></tr></thead><tbody><tr><td><code>sum()</code></td><td>Obtener el total de una lista sin escribir un ciclo</td></tr><tr><td><code>max()</code> / <code>min()</code></td><td>Encontrar el mayor o el menor</td></tr><tr><td><code>round()</code></td><td>Limitar los decimales de un resultado</td></tr><tr><td><code>abs()</code></td><td>Obtener la distancia o diferencia sin signo</td></tr><tr><td><code>pow()</code></td><td>Elevar a una potencia (igual que <code>**</code>)</td></tr></tbody></table></div><div class="callout warn"><strong>Ojo con round():</strong> Python redondea los casos «.5» al par más cercano, así que <code>round(2.5)</code> da 2 y <code>round(3.5)</code> da 4.</div></div><div class="card"><h2>D. Cadenas y listas</h2><pre data-code="py">nombre = "Programacion"
+print(len(nombre))
+
+numeros = [5, 2, 8, 1]
+print(sorted(numeros))
+print(numeros)</pre><pre data-code="out">12
+[1, 2, 5, 8]
+[5, 2, 8, 1]</pre><p><code>sorted()</code> <strong>no modifica</strong> la lista original: devuelve una lista nueva ordenada.</p><pre data-code="py">numeros = [5, 2, 8, 1]
+
+for n in reversed(numeros):
+    print(n)
+
+frutas = ["manzana", "pera"]
+for i, fruta in enumerate(frutas):
+    print(i, fruta)</pre><pre data-code="out">1
+8
+2
+5
+0 manzana
+1 pera</pre><div class="table-wrap"><table><thead><tr><th>Función</th><th>Qué hace y cuándo usarla</th></tr></thead><tbody><tr><td><code>reversed()</code></td><td>Produce un <strong>iterador</strong> (algo que se recorre) en orden inverso; se usa dentro de un ciclo, no se imprime directamente.</td></tr><tr><td><code>enumerate()</code></td><td>Entrega pares (índice, elemento) al recorrer: útil cuando necesitas saber la posición. <code>i, fruta</code> recibe esos dos valores.</td></tr><tr><td><code>range()</code></td><td>Genera números, casi siempre para un ciclo: <code>range(1, 6)</code> da 1, 2, 3, 4, 5.</td></tr></tbody></table></div></div><div class="card"><h2>E. Funciones de consulta</h2><pre data-code="py">edad = 20
+
+print(isinstance(edad, int))
+print(isinstance("hola", int))
+help(len)</pre><pre data-code="out">True
+False
+Help on built-in function len in module builtins:
+
+len(obj, /)
+    Return the number of items in a container.</pre><p><code>isinstance()</code> comprueba el tipo de un dato antes de usarlo. <code>help()</code> muestra la documentación de cualquier función: tu mejor aliada para aprender.</p></div><div class="card"><h2>Tabla resumen</h2><div class="table-wrap"><table><thead><tr><th>Función</th><th>Utilidad</th><th>Sintaxis</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>print()</code></td><td>Mostrar información en pantalla</td><td><code>print(valor)</code></td><td><code>print("Hola")</code></td></tr><tr><td><code>input()</code></td><td>Pedir un dato al usuario (siempre devuelve texto)</td><td><code>input("mensaje")</code></td><td><code>nombre = input("Nombre: ")</code></td></tr><tr><td><code>type()</code></td><td>Saber de qué tipo es un dato</td><td><code>type(dato)</code></td><td><code>type(5)</code> da <code>int</code></td></tr><tr><td><code>id()</code></td><td>Curiosidad: identificador interno de un objeto</td><td><code>id(objeto)</code></td><td><code>id(nombre)</code></td></tr><tr><td><code>int()</code> <code>float()</code> <code>str()</code> <code>bool()</code></td><td>Convertir un dato a otro tipo</td><td><code>int(dato)</code></td><td><code>int("20")</code> da 20</td></tr><tr><td><code>abs()</code></td><td>Valor absoluto (sin signo)</td><td><code>abs(n)</code></td><td><code>abs(-10)</code> da 10</td></tr><tr><td><code>round()</code></td><td>Redondear a cierta cantidad de decimales</td><td><code>round(n, dec)</code></td><td><code>round(15.678, 2)</code> da 15.68</td></tr><tr><td><code>pow()</code></td><td>Calcular una potencia</td><td><code>pow(base, exp)</code></td><td><code>pow(2, 3)</code> da 8</td></tr><tr><td><code>max()</code> / <code>min()</code></td><td>Mayor / menor de varios valores</td><td><code>max(lista)</code></td><td><code>max([4, 9, 2])</code> da 9</td></tr><tr><td><code>sum()</code></td><td>Sumar los elementos de una lista</td><td><code>sum(lista)</code></td><td><code>sum([10, 20])</code> da 30</td></tr><tr><td><code>len()</code></td><td>Contar elementos o caracteres</td><td><code>len(objeto)</code></td><td><code>len("hola")</code> da 4</td></tr><tr><td><code>sorted()</code></td><td>Obtener una lista ordenada nueva</td><td><code>sorted(lista)</code></td><td><code>sorted([3, 1, 2])</code></td></tr><tr><td><code>reversed()</code></td><td>Recorrer en orden inverso</td><td><code>reversed(lista)</code></td><td><code>for x in reversed(l):</code></td></tr><tr><td><code>enumerate()</code></td><td>Recorrer con índice y elemento</td><td><code>enumerate(lista)</code></td><td><code>for i, x in enumerate(l):</code></td></tr><tr><td><code>range()</code></td><td>Generar una secuencia de números</td><td><code>range(ini, fin)</code></td><td><code>range(1, 6)</code></td></tr><tr><td><code>isinstance()</code></td><td>Comprobar si un dato es de cierto tipo</td><td><code>isinstance(dato, tipo)</code></td><td><code>isinstance(20, int)</code> da True</td></tr><tr><td><code>help()</code></td><td>Ver la ayuda de una función</td><td><code>help(funcion)</code></td><td><code>help(len)</code></td></tr></tbody></table></div></div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 8, 9 y 14.</div>
+      </section>
+
+      <section class="panel" id="modulo-8" data-nav="Métodos de cadenas y listas" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 8</span>
+          <h1>Métodos de cadenas y listas</h1>
+          <p class="lead">La diferencia entre una función y un método.</p>
+        </header>
+<div class="card"><h2>Función vs método</h2><p>Una <strong>función integrada</strong> se escribe con el dato dentro de los paréntesis. Un <strong>método</strong> pertenece a un objeto y se escribe con un <strong>punto</strong> después del dato.</p><pre data-code="py">nombre = "carlos"
+
+print(len(nombre))
+print(nombre.upper())
+print(nombre.capitalize())</pre><pre data-code="out">6
+CARLOS
+Carlos</pre><div class="table-wrap"><table><thead><tr><th></th><th>Función</th><th>Método</th></tr></thead><tbody><tr><td>Forma</td><td><code>len(nombre)</code></td><td><code>nombre.upper()</code></td></tr><tr><td>Dónde está el dato</td><td>Dentro de los paréntesis</td><td>Antes del punto</td></tr><tr><td>Disponible en</td><td>Todo Python</td><td>Solo para ese tipo de objeto</td></tr></tbody></table></div><p>Hay tres clases de «acciones»: las <strong>funciones que tú creas</strong> con <code>def</code>, las <strong>funciones integradas</strong> y los <strong>métodos</strong>.</p></div><div class="card"><h2>Métodos de cadenas</h2><pre data-code="py">print("carlos".upper())
+print("CARLOS".lower())
+print("juan perez".title())
+print("[" + "  hola  ".strip() + "]")
+print("hola mundo".replace("mundo", "Python"))
+print("uno,dos,tres".split(","))
+print("programacion".find("gram"))
+print("programacion".find("x"))</pre><pre data-code="out">CARLOS
+carlos
+Juan Perez
+[hola]
+hola Python
+['uno', 'dos', 'tres']
+3
+-1</pre><div class="table-wrap"><table><thead><tr><th>Método</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead><tbody><tr><td><code>.upper()</code></td><td>Todo a mayúsculas</td><td>Comparar sin importar el formato</td></tr><tr><td><code>.lower()</code></td><td>Todo a minúsculas</td><td>Igual que arriba</td></tr><tr><td><code>.capitalize()</code></td><td>Primera letra en mayúscula</td><td>Nombres y oraciones</td></tr><tr><td><code>.title()</code></td><td>Primera letra de cada palabra en mayúscula</td><td>Nombres completos, títulos</td></tr><tr><td><code>.strip()</code></td><td>Quita espacios al inicio y al final</td><td>Limpiar lo que escribe el usuario</td></tr><tr><td><code>.replace(a, b)</code></td><td>Reemplaza una parte del texto</td><td>Corregir o cambiar texto</td></tr><tr><td><code>.split(sep)</code></td><td>Divide y devuelve una lista</td><td>Separar palabras o datos</td></tr><tr><td><code>.find(sub)</code></td><td>Posición de la subcadena, o -1 si no está</td><td>Buscar dentro de un texto</td></tr></tbody></table></div><div class="callout">Recuerda que las cadenas son inmutables: <code>nombre.upper()</code> <strong>devuelve una cadena nueva</strong>; <code>nombre</code> sigue igual. Guarda el resultado si lo necesitas: <code>nombre = nombre.upper()</code>.</div></div><div class="card"><h2>Métodos de listas</h2><pre data-code="py">numeros = [5, 2, 8, 2]
+
+numeros.append(9)
+numeros.insert(0, 1)
+print(numeros)
+
+numeros.remove(2)
+print(numeros)
+
+ultimo = numeros.pop()
+print(ultimo, numeros)
+
+numeros.sort()
+print(numeros)
+numeros.reverse()
+print(numeros)
+
+print(numeros.count(2))
+print(numeros.index(5))</pre><pre data-code="out">[1, 5, 2, 8, 2, 9]
+[1, 5, 8, 2, 9]
+9 [1, 5, 8, 2]
+[1, 2, 5, 8]
+[8, 5, 2, 1]
+1
+1</pre><div class="table-wrap"><table><thead><tr><th>Método</th><th>Qué hace</th><th>¿Modifica la lista?</th></tr></thead><tbody><tr><td><code>.append(x)</code></td><td>Agrega al final</td><td>Sí</td></tr><tr><td><code>.insert(i, x)</code></td><td>Inserta en la posición <code>i</code></td><td>Sí</td></tr><tr><td><code>.remove(x)</code></td><td>Elimina la primera coincidencia de <code>x</code></td><td>Sí</td></tr><tr><td><code>.pop()</code></td><td>Elimina y <strong>devuelve</strong> un elemento (por defecto el último)</td><td>Sí</td></tr><tr><td><code>.sort()</code></td><td>Ordena la lista</td><td>Sí</td></tr><tr><td><code>.reverse()</code></td><td>Invierte el orden</td><td>Sí</td></tr><tr><td><code>.count(x)</code></td><td>Cuántas veces aparece <code>x</code></td><td>No (devuelve un número)</td></tr><tr><td><code>.index(x)</code></td><td>Posición de <code>x</code></td><td>No (devuelve un número)</td></tr></tbody></table></div></div><div class="card"><h2>Diferencias que debes recordar</h2><div class="table-wrap"><table><thead><tr><th></th><th>Devuelve algo nuevo</th><th>Modifica el original</th></tr></thead><tbody><tr><td>Ordenar</td><td><code>sorted(lista)</code></td><td><code>lista.sort()</code></td></tr><tr><td>Invertir</td><td><code>reversed(lista)</code></td><td><code>lista.reverse()</code></td></tr></tbody></table></div><pre data-code="py">lista = [3, 1, 2]
+resultado = lista.sort()
+print(resultado)</pre><pre data-code="out">None</pre><p><code>.sort()</code> modifica la lista y devuelve <code>None</code>. Por eso <strong>no</strong> se escribe <code>lista = lista.sort()</code>: usa <code>lista.sort()</code> a secas o <code>sorted(lista)</code>.</p><p><code>len()</code> es una función integrada que sirve con cadenas y listas; <code>.upper()</code> solo existe en cadenas y <code>.append()</code> solo en listas.</p></div><div class="callout warn"><strong>Errores comunes:</strong> olvidar los paréntesis del método (<code>nombre.upper</code> no lo ejecuta), usar <code>.remove()</code> con un valor que no está (<code>ValueError</code>) y esperar que un método de cadena cambie la cadena original.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 5, 10 y 12.</div>
+      </section>
+
+      <section class="panel" id="modulo-9" data-nav="Funciones con varios resultados y organización del código" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 9</span>
+          <h1>Funciones con varios resultados y organización del código</h1>
+          <p class="lead">Devolver más de un valor y dividir un programa en tareas.</p>
+        </header>
+<div class="card"><h2>Devolver varios valores</h2><pre data-code="py">def operaciones(a, b):
+    suma = a + b
+    resta = a - b
+    return suma, resta
+
+resultado_suma, resultado_resta = operaciones(10, 5)
+
+print(resultado_suma)
+print(resultado_resta)</pre><pre data-code="out">15
+5</pre><ol class="steps"><li><code>return suma, resta</code> devuelve los dos valores a la vez.</li><li>Python los agrupa en una <strong>tupla</strong>, una especie de lista que no se puede modificar.</li><li><code>resultado_suma, resultado_resta = ...</code> reparte los valores en dos variables, en el mismo orden.</li></ol><pre data-code="py">resultado = operaciones(10, 5)
+print(resultado)</pre><pre data-code="out">(15, 5)</pre><p>Si guardas todo en una sola variable, obtienes la tupla completa.</p></div><div class="card"><h2>Dividir un programa en tareas</h2><pre data-code="py">def mostrar_menu():
+    print("1. Registrar producto")
+    print("2. Consultar producto")
+    print("3. Salir")
+
+def saludar():
+    print("Bienvenido al sistema")
+
+saludar()
+mostrar_menu()</pre><pre data-code="out">Bienvenido al sistema
+1. Registrar producto
+2. Consultar producto
+3. Salir</pre><p>Cada función tiene <strong>una responsabilidad</strong>: <code>saludar</code> da la bienvenida y <code>mostrar_menu</code> muestra las opciones. El programa principal queda corto y fácil de leer.</p></div><div class="card"><h2>Un programa pequeño con varias funciones</h2><pre data-code="py">def calcular_subtotal(precio, cantidad):
+    return precio * cantidad
+
+def calcular_iva(subtotal):
+    return subtotal * 0.16
+
+def mostrar_resumen(subtotal, iva):
+    print(f"Subtotal: {subtotal}")
+    print(f"IVA: {iva}")
+    print(f"Total: {subtotal + iva}")
+
+subtotal = calcular_subtotal(12.5, 4)
+iva = calcular_iva(subtotal)
+mostrar_resumen(subtotal, iva)</pre><pre data-code="out">Subtotal: 50.0
+IVA: 8.0
+Total: 58.0</pre><p>Dos funciones <strong>calculan y devuelven</strong> (<code>return</code>) y una <strong>muestra</strong> (<code>print</code>). Esa separación es la clave de un programa bien organizado.</p></div><div class="callout"><strong>Dato útil:</strong> las listas se pueden modificar dentro de una función. Si envías una lista a <code>def registrar(lista, nombre): lista.append(nombre)</code>, la lista original cambia sin necesidad de <code>return</code>, porque las listas son mutables.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 9, 12, 13 y 14.</div>
+      </section>
+
+      <section class="panel" id="modulo-10" data-nav="Errores comunes al trabajar con funciones" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 10</span>
+          <h1>Errores comunes al trabajar con funciones</h1>
+          <p class="lead">Cómo reconocerlos y corregirlos.</p>
+        </header>
+<div class="card"><h2>Olvidar los paréntesis al llamar</h2><pre data-code="py">def saludar():
+    print("Hola")
+
+saludar</pre><p><strong>Qué pasa:</strong> no se muestra nada; <code>saludar</code> sin paréntesis solo menciona la función, no la ejecuta. <strong>Corrección:</strong> <code>saludar()</code>.</p></div><div class="card"><h2>Olvidar los dos puntos</h2><pre data-code="py">def saludar()
+    print("Hola")</pre><pre data-code="out">SyntaxError: expected ':'</pre><p><strong>Corrección:</strong> <code>def saludar():</code>.</p></div><div class="card"><h2>No respetar la indentación</h2><pre data-code="py">def saludar():
+print("Hola")</pre><pre data-code="out">IndentationError: expected an indented block after function definition on line 1</pre><p><strong>Corrección:</strong> el <code>print</code> debe tener sangría de 4 espacios.</p></div><div class="card"><h2>Número incorrecto de argumentos</h2><pre data-code="py">def sumar(a, b):
+    return a + b
+
+sumar(5)</pre><pre data-code="out">TypeError: sumar() missing 1 required positional argument: 'b'</pre><p><strong>Corrección:</strong> enviar los dos argumentos, <code>sumar(5, 3)</code>, o dar un valor predeterminado a <code>b</code>.</p><p><strong>Confundir parámetros con argumentos:</strong> el parámetro es el nombre en la <em>definición</em> (<code>a</code>, <code>b</code>); el argumento es el valor en la <em>llamada</em> (<code>5</code>, <code>3</code>).</p></div><div class="card"><h2>Confundir return con print (u olvidar devolver)</h2><pre data-code="py">def sumar(a, b):
+    print(a + b)
+
+r = sumar(2, 3)
+print(r + 1)</pre><pre data-code="out">5
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</pre><p>La función solo mostró 5 y devolvió <code>None</code>. <strong>Corrección:</strong> cambiar <code>print(a + b)</code> por <code>return a + b</code>. Lo mismo ocurre si escribes <code>n * 2</code> en una línea sin <code>return</code>.</p></div><div class="card"><h2>Usar una variable local fuera de la función</h2><pre data-code="py">def calcular():
+    resultado = 10 + 5
+
+calcular()
+print(resultado)</pre><pre data-code="out">NameError: name 'resultado' is not defined</pre><p><strong>Corrección:</strong> hacer que la función devuelva el valor: <code>return resultado</code>, y guardarlo al llamarla: <code>resultado = calcular()</code>.</p></div><div class="card"><h2>Definir una función y nunca llamarla</h2><pre data-code="py">def mostrar_menu():
+    print("1. Registrar")</pre><p><strong>Qué pasa:</strong> el programa termina sin mostrar nada. <strong>Corrección:</strong> agregar la llamada <code>mostrar_menu()</code> después de la definición.</p></div><div class="callout"><strong>Truco:</strong> cuando algo falle, lee la última línea del error (tipo y causa) y revisa el número de línea que indica Python.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios del nivel 3, que combinan todo.</div>
+      </section>
+
+      <section class="panel" id="ejercicios" data-nav="Ejercicios de práctica" data-kind="exercises">
+        <header class="panel-head">
+          <span class="eyebrow">Práctica</span>
+          <h1>Ejercicios de práctica</h1>
+          <p class="lead">Tres niveles: comprensión, aplicación e integración. Todos son de opción múltiple, con datos de ejemplo.</p>
+        </header>
+        <div class="callout">
+          <strong>Cómo funciona:</strong> lee el ejercicio, elige una opción y pulsa <em>Comprobar respuesta</em>. Si te atoras, usa <em>Ver pista</em>. La solución con su explicación está oculta y solo aparece si pulsas <em>Ver solución</em>. Si aciertas, el ejercicio se marca como completado; también puedes marcarlo manualmente.
+        </div>
+        <p id="exerciseSummary" class="muted"></p>
+        <div id="exerciseList"></div>
+      </section>
+
+      <!-- =====================================================
+           EVALUACIÓN FINAL (se genera desde script.js)
+           ===================================================== -->
+      <section class="panel" id="evaluacion" data-nav="Evaluación final" data-kind="quiz">
+        <header class="panel-head">
+          <span class="eyebrow">Evaluación</span>
+          <h1>Evaluación final</h1>
+          <p class="lead">Responde las preguntas de opción múltiple para comprobar lo que aprendiste.</p>
+        </header>
+        <p id="quizSummary" class="muted"></p>
+        <div id="quizBox"></div>
+      </section>
+
+      <!-- ================= NAVEGACIÓN ENTRE SECCIONES ================= -->
+      <nav class="pager" aria-label="Navegación entre secciones">
+        <button type="button" class="btn" id="prevBtn">← Anterior</button>
+        <div class="pager-mid">
+          <button type="button" class="btn btn-done" id="doneBtn">Marcar tema como completado</button>
+          <span class="muted small" id="pagerInfo"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="nextBtn">Siguiente →</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
